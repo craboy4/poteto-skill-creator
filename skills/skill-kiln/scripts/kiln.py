@@ -149,7 +149,7 @@ def local_links(lines, start):
             continue
         visible = re.sub(r"(`+).*?\1", "", line)
         for link in LINK.finditer(visible):
-            target = unquote(re.split(r"[?#]", link[1] or link[2], 1)[0]).replace("\\", "/")
+            target = unquote(re.split(r"[?#]", link[1] or link[2], maxsplit=1)[0]).replace("\\", "/")
             if target and not target.startswith(("/", "~")) and ":" not in target:
                 yield n, target
 

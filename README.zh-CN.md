@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" width="100%" alt="Skill Kiln 技能窑，新建默认启用，改造按需触发">
+  <img src="assets/banner.png" width="100%" alt="Skill Kiln · 土豆姐方法的 Skill Creator">
 </p>
 
 <p align="center">
@@ -13,7 +13,9 @@
   <a href="https://agentskills.io/specification"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent_Skills-SKILL.md-d55432"></a>
 </p>
 
-**Skill Kiln 是一套帮智能体编写其他技能的工具。** 你用自然语言描述新需求，智能体把需要判断的部分写进技能，把能自动检查的要求放进实际执行流程，再用一个会出错的例子验证。已经在用的技能保持原来的工作方式，只有你点名才会进入专项审计或改造。
+**Skill Kiln 是按[土豆姐（Lauren Tan，@poteto）的 pstack 方法](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/authoring-a-skill.md)开发其他 Skill 的独立开源工具。**
+
+先从设计上消除反复出现的错误。能由程序判定的要求，写进实际执行流程，用一个失败样例证明它能拦住错误。需要判断的经验，留在技能说明里。开启默认触发后，新技能直接按这套方法开发，已有技能只有在你点名时才进入专项审计或改造。
 
 举个例子，简报标题最多 30 个字符。把要求写进提示词后，模型仍可能忘记。[这个可运行的示例](examples/headline-demo/README.md)把字数检查放到了导出环节。31 个字符时，程序给出修改提示，**不会输出任何记录**。改成 30 个字符后，程序原样导出。标题怎么写更吸引人，仍由写作者判断。
 

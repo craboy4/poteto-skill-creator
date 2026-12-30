@@ -6,6 +6,22 @@ Skill Kiln ships two [Agent Skills](https://agentskills.io/specification). The h
 
 Skill Kiln 提供两个遵循 Agent Skills 格式的技能。客户端负责发现和加载各自的 `<name>/SKILL.md`。**能发现、会触发、允许写入是三件事。** 下表依据各端公开文档整理。可用文末的示例验证你正在使用的客户端。
 
+## Release smoke tests · 首版实测
+
+On Windows, a fresh disposable project contained only the shared skill pair and its project routing block. A new-skill planning request omitted the name Skill Kiln. For a second test, a separate workspace contained one deliberately broken skill and used the user-level install. We compared the target bytes before and after asking for a read-only audit.
+
+在 Windows 的临时项目中只放入两个技能和项目级触发指引，要求规划新技能，提示中没有提 Skill Kiln。另一个工作区只放一个含失效引用的测试技能，依靠个人级安装执行只读审计，并对比审计前后的文件内容。
+
+| Client · 客户端 | Observed · 实测结果 |
+|---|---|
+| Codex CLI 0.179.0, `exec` | Selected the creator and ran the guard. An explicit audit identified the missing file without edits. 自动采用新建流程并运行检查，手动审计找出失效引用，目标未变。 |
+| Antigravity CLI 1.6.2, `agy -p` | Selected the creator and described the draft checks. An explicit audit identified the missing file without edits. 自动采用新建流程并说明草稿检查，手动审计找出失效引用，目标未变。 |
+| Gemini CLI 0.66.0 | `gemini skills list` showed both skills enabled. Discovery only. 两个技能均已列出并启用，仅验证发现能力。 |
+
+This exercise tests routing and an audit fixture. GUI clients and other hosts below have documentation-based instructions. It does not measure model quality or guarantee every future route.
+
+本次验证了示例请求的路由和只读审计。桌面界面与下列其他客户端的说明来自公开文档。未评测模型质量，也无法保证每次自然语言调用都命中。
+
 ## Where hosts look · 各端发现路径
 
 Each path is a parent directory for both `skill-kiln/` and `skill-kiln-refactor/`. Pick one scope per host to avoid stale copies. `~` means the account running the agent, including inside a container.

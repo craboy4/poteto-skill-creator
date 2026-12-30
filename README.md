@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" width="100%" alt="Skill Kiln. Build new skills. Refactor on request.">
+  <img src="assets/banner.png" width="100%" alt="Skill Kiln · A Poteto-style Skill Creator">
 </p>
 
 <p align="center">
@@ -13,7 +13,9 @@
   <a href="https://agentskills.io/specification"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent_Skills-SKILL.md-d55432"></a>
 </p>
 
-**Skill Kiln helps an agent write other skills.** Ask for a new workflow in ordinary language. The agent identifies what needs judgment, puts mechanical rules where they can stop a bad result, and tries a real failure case. Existing skills stay on their usual path until you explicitly request a Kiln audit or refactor.
+**Skill Kiln is an independent Skill Creator inspired by [Lauren Tan (@poteto)’s pstack](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/authoring-a-skill.md).**
+
+Try to design away recurring mistakes first. Turn remaining mechanical rules into checks, prove them with a failing example, and reserve human-readable guidance for decisions that need judgment. New skills use this process by default with routing enabled. Existing skills enter it only on request.
 
 Suppose a newsletter limits headlines to 30 characters. A reminder can be missed. In the [working example](examples/headline-demo/README.md), a 31-character headline makes the exporter explain the error and emit **zero records**. At 30 it returns the exact original text. Choosing a better headline stays with the writer.
 
