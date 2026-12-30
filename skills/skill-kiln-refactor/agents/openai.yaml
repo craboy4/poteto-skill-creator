@@ -1,0 +1,8 @@
+interface:
+  display_name: "Skill Kiln · Audit or refactor"
+  short_description: "Review or improve a selected skill on explicit request"
+  icon_large: "./assets/icon.png"
+  icon_small: "./assets/icon.png"
+  default_prompt: "Use $skill-kiln-refactor to audit the named skill and report findings without changing files."
+policy:
+  allow_implicit_invocation: false

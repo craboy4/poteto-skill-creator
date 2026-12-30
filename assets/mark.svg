@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" role="img" aria-label="Skill Kiln">
+  <rect x="2" y="2" width="124" height="124" rx="30" fill="#191932"/>
+  <g fill="#ff7950">
+    <path d="M17 104V70h17v34zm77 0V70h17v34z"/>
+    <path d="M17 65a47 47 0 0 1 21-38l8.6 15A30 30 0 0 0 34 65Z"/>
+    <path d="M43 24a47 47 0 0 1 42 0l-8.6 15a30 30 0 0 0-24.8 0Z"/>
+    <path d="M90 27a47 47 0 0 1 21 38H94a30 30 0 0 0-12.6-23Z"/>
+  </g>
+  <path d="M59 51c2 16-18 22-18 34 0 13 10 21 23 21 15 0 24-10 24-24 0-7-3-14-8-18-1 8-5 11-7 12 2-11-4-20-14-25Z" fill="#ffbd55"/>
+  <path d="m52 87 9 8 16-17" stroke="#191932" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
