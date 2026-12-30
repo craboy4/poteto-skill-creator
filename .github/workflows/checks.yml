@@ -1,5 +1,13 @@
 name: Checks
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      apple_silicon:
+        description: Run the macOS tests on Apple Silicon
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -7,7 +15,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os:
+          - ubuntu-latest
+          - windows-latest
+          # Keep routine checks off the capacity-constrained macOS ARM64 pool.
+          - ${{ inputs.apple_silicon && 'macos-26' || 'macos-26-intel' }}
         python: ["3.12"]
         include:
           - os: windows-latest
