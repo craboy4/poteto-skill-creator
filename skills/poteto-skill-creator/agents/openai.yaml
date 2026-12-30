@@ -1,8 +1,8 @@
 interface:
-  display_name: "Skill Kiln · Create"
+  display_name: "Poteto Skill Creator"
   short_description: "Build new skills with focused instructions and working checks"
   icon_large: "./assets/icon.png"
   icon_small: "./assets/icon.png"
-  default_prompt: "Use $skill-kiln to turn my workflow into a new reusable skill and verify it."
+  default_prompt: "Use $poteto-skill-creator to turn my workflow into a new reusable skill and verify it."
 policy:
   allow_implicit_invocation: true

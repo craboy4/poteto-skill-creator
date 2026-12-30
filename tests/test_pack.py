@@ -10,7 +10,7 @@ from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CHAT = "skill-kiln-chat.md"
+CHAT = "poteto-skill-creator-chat.md"
 
 
 class PackTests(unittest.TestCase):
@@ -33,7 +33,7 @@ class PackTests(unittest.TestCase):
         for dest in (first, first, second):
             self.pack(dest)
         self.assertEqual({p.name for p in first.iterdir()},
-                         {CHAT, "skill-kiln.zip", "skill-kiln-refactor.zip"})
+                         {CHAT, "poteto-skill-creator.zip", "poteto-skill-refactor.zip"})
         for file in first.iterdir():
             self.assertEqual(file.read_bytes(), (second / file.name).read_bytes())
         for file in first.glob("*.zip"):
@@ -46,11 +46,11 @@ class PackTests(unittest.TestCase):
                     self.assertFalse(name.endswith(".pyc"))
                     self.assertNotIn("..", Path(name).parts)
         text = (first / CHAT).read_text(encoding="utf-8")
-        guide = ROOT / "skills/skill-kiln/references/design.md"
+        guide = ROOT / "skills/poteto-skill-creator/references/design.md"
         self.assertIn(guide.read_text(encoding="utf-8").strip(), text)
         self.assertIn("只给建议", text)
         self.assertIn("read-only", text)
-        self.assertNotIn("kiln.py", text)
+        self.assertNotIn("poteto.py", text)
         self.assertNotIn("references/design.md", text)
 
     def test_conflict_protects_existing_output(self):

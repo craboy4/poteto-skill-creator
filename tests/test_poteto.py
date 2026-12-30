@@ -9,10 +9,10 @@ from tempfile import TemporaryDirectory
 import unittest
 
 
-CLI = Path(__file__).resolve().parents[1] / "skills/skill-kiln/scripts/kiln.py"
+CLI = Path(__file__).resolve().parents[1] / "skills/poteto-skill-creator/scripts/poteto.py"
 
 
-class KilnTests(unittest.TestCase):
+class PotetoTests(unittest.TestCase):
     def setUp(self):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -92,7 +92,7 @@ class KilnTests(unittest.TestCase):
         self.assertEqual(sorted(job.result().returncode for job in jobs), [0, 1, 1, 1])
         before = self.entry.read_bytes()
         draft = self.expect(1, "check", self.skill)
-        self.assertTrue(any("KILN_DRAFT" in error for error in draft["errors"]))
+        self.assertTrue(any("POTETO_DRAFT" in error for error in draft["errors"]))
         self.assertEqual(before, self.entry.read_bytes())
         self.skill_file()
         self.expect(0, "check", self.skill)
@@ -106,7 +106,11 @@ class KilnTests(unittest.TestCase):
     def test_legal_name_that_looks_like_yaml_boolean(self):
         self.expect(0, "new", "true", "--root", self.root)
         draft = self.expect(1, "check", self.root / "true")
-        self.assertTrue(all("KILN_DRAFT" in error for error in draft["errors"]))
+        self.assertTrue(all("POTETO_DRAFT" in error for error in draft["errors"]))
+
+    def test_legacy_scaffold_still_fails(self):
+        self.skill_file(body="KILN_DRAFT")
+        self.assertIn("KILN_DRAFT", self.expect(1, "check", self.skill)["errors"][0])
 
     def test_frontmatter_errors_have_file_and_fix(self):
         for changes in (

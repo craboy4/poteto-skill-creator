@@ -10,8 +10,8 @@ import unittest
 
 
 INSTALL = Path(__file__).resolve().parents[1] / "install.py"
-CREATE = "skill-kiln"
-REFACTOR = "skill-kiln-refactor"
+CREATE = "poteto-skill-creator"
+REFACTOR = "poteto-skill-refactor"
 USER_RULES = ("--user", "--host", "codex", "antigravity", "--with-rules")
 
 
@@ -52,7 +52,7 @@ class InstallerTests(unittest.TestCase):
     def assert_pair(self, root):
         for skill in (CREATE, REFACTOR):
             self.assertTrue((root / skill / "SKILL.md").is_file(), root / skill)
-        self.assertTrue((root / CREATE / "scripts/kiln.py").is_file())
+        self.assertTrue((root / CREATE / "scripts/poteto.py").is_file())
         self.assertTrue((root / CREATE / "references/design.md").is_file())
 
     def test_preview_and_missing_check_create_nothing(self):
@@ -136,6 +136,14 @@ class InstallerTests(unittest.TestCase):
                      "--apply", success=False)
         self.assertEqual(snapshot(self.sandbox), before)
 
+    def test_legacy_route_requires_migration_before_writes(self):
+        rule = self.project / "AGENTS.md"
+        rule.write_bytes(b"<!-- skill-kiln:begin -->\nOld rule\n<!-- skill-kiln:end -->\n")
+        before = snapshot(self.sandbox)
+        log = self.install("--project", self.project, "--host", "codex", "--with-rules", "--apply", success=False)
+        self.assertIn("migration", log)
+        self.assertEqual(before, snapshot(self.sandbox))
+
     def test_user_shared_skills_and_independent_rules(self):
         self.codex_rules.parent.mkdir(parents=True)
         self.agy_rules.parent.mkdir(parents=True)
@@ -164,7 +172,7 @@ class InstallerTests(unittest.TestCase):
         self.codex_rules.parent.mkdir(parents=True)
         self.agy_rules.parent.mkdir(parents=True)
         self.codex_rules.write_bytes(b"# My Codex settings\n")
-        self.agy_rules.write_bytes(b"<!-- skill-kiln:begin -->\npartial block\n")
+        self.agy_rules.write_bytes(b"<!-- poteto-skill-creator:begin -->\npartial block\n")
         before = snapshot(self.sandbox)
         self.install(*USER_RULES, "--apply", success=False)
         self.assertEqual(snapshot(self.sandbox), before)

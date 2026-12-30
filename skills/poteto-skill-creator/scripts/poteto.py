@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Skill Kiln: local routing, exclusive scaffolding, and focused SKILL.md checks."""
+"""Poteto Skill Creator: local routing, exclusive scaffolding, and focused SKILL.md checks."""
 
 import argparse
 import json
@@ -12,12 +12,12 @@ from urllib.parse import unquote
 
 STARTER = """---
 name: "{name}"
-description: KILN_DRAFT Replace with the task, its trigger, and any useful exclusion.
+description: POTETO_DRAFT Replace with the task, its trigger, and any useful exclusion.
 ---
 
 # {name}
 
-KILN_DRAFT Replace this paragraph with decisions the agent needs to make.
+POTETO_DRAFT Replace this paragraph with decisions the agent needs to make.
 Point to existing checks for mechanical rules. Describe how to verify the result.
 """
 
@@ -204,8 +204,9 @@ def check(folder, errors, warnings):
     if not any(line.strip() for line in body):
         errors.append("SKILL.md: add actionable instructions below the frontmatter")
     for n, line in enumerate(lines, 1):
-        if "KILN_DRAFT" in line:
-            errors.append(f"SKILL.md:{n}: replace the KILN_DRAFT scaffold")
+        if "POTETO_DRAFT" in line or "KILN_DRAFT" in line:
+            marker = "POTETO_DRAFT" if "POTETO_DRAFT" in line else "KILN_DRAFT"
+            errors.append(f"SKILL.md:{n}: replace the {marker} scaffold")
     for n, link in local_links(body, end + 2):
         check_link(folder, link, errors, warnings, f"SKILL.md:{n}")
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Preview, install, or compare Skill Kiln. No network calls or dependencies."""
+"""Preview, install, or compare Poteto Skill Creator. No network calls or dependencies."""
 import argparse
 import os
 from pathlib import Path
@@ -9,14 +9,14 @@ from tempfile import NamedTemporaryFile
 
 
 SOURCE = Path(__file__).resolve().parent / "skills"
-NAMES = ("skill-kiln", "skill-kiln-refactor")
+NAMES = ("poteto-skill-creator", "poteto-skill-refactor")
 HOSTS = ("shared", "codex", "antigravity", "antigravity-ide", "gemini",
          "opencode", "copilot", "claude", "cursor")
-BEGIN = "<!-- skill-kiln:begin -->"
-END = "<!-- skill-kiln:end -->"
+BEGIN = "<!-- poteto-skill-creator:begin -->"
+END = "<!-- poteto-skill-creator:end -->"
 ROUTE = f"""{BEGIN}
-## Skill Kiln
-When asked to create a genuinely new agent skill, use skill-kiln by default. Check for an existing target first. For existing skills, keep normal use and edits scoped. Use skill-kiln-refactor only if the user explicitly selects Skill Kiln (土豆姐) to audit or refactor a named target. Audits are read-only. When invocation by name is unavailable, read the corresponding SKILL.md from the installed skills directory.
+## Poteto Skill Creator
+When asked to create a genuinely new agent skill, use poteto-skill-creator by default. Check for an existing target first. For existing skills, keep normal use and edits scoped. Use poteto-skill-refactor only if the user explicitly selects poteto-skill-refactor or the Poteto method (土豆姐) to audit or refactor a named target. Audits are read-only. When invocation by name is unavailable, read the corresponding SKILL.md from the installed skills directory.
 {END}"""
 
 
@@ -90,10 +90,12 @@ def append_route(path):
     old = path.read_bytes() if ensure_regular(path) else None
     raw = old or b""
     text = raw.decode("utf-8-sig").replace("\r\n", "\n")
+    if "<!-- skill-kiln:begin -->" in text or "<!-- skill-kiln:end -->" in text:
+        raise ValueError(f"Previous v1.0 routing found in {path}. Follow the README migration steps first.")
     if BEGIN in text or END in text:
         if text.count(BEGIN) == text.count(END) == 1 and ROUTE in text:
             return None
-        raise ValueError(f"Review the existing Skill Kiln routing block in {path}")
+        raise ValueError(f"Review the existing Poteto Skill Creator routing block in {path}")
     nl = b"\r\n" if b"\r\n" in raw else b"\n"
     extra = (nl if raw.endswith(b"\n") else nl * 2) if raw else b""
     return old, raw + extra + ROUTE.encode().replace(b"\n", nl) + nl
